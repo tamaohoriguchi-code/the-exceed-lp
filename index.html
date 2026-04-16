@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Core | Refined Vitality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --warm-alabaster: #F9F8F6;
+            --obsidian-charcoal: #1A1A1B;
+            --champagne-gold: #D4AF37;
+            --ethereal-sage: #8A9A5B;
+            --luxury-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            background-color: var(--warm-alabaster);
+            color: var(--obsidian-charcoal);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Text Legibility Enhancements */
+        .hero-text-shadow {
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.6) 0%,
+                    rgba(0, 0, 0, 0.3) 40%,
+                    rgba(0, 0, 0, 0.1) 70%,
+                    var(--warm-alabaster) 100%);
+        }
+
+        /* Category Label Simple White */
+        .category-label {
+            color: white;
+            letter-spacing: 0.4em;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Hero CTA - Gold to White/Gold Border */
+        .btn-gold-hero {
+            background-color: var(--champagne-gold);
+            color: var(--obsidian-charcoal);
+            transition: all 0.4s var(--luxury-ease);
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border: 2px solid var(--champagne-gold);
+        }
+
+        .btn-gold-hero:hover {
+            background-color: white;
+            border-color: var(--champagne-gold);
+            color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Standard Solid CTA (Memberships/Final) - Gold to White/Gold Border */
+        .btn-gold-solid {
+            background-color: var(--champagne-gold);
+            color: var(--obsidian-charcoal);
+            transition: all 0.4s var(--luxury-ease);
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--champagne-gold);
+        }
+
+        .btn-gold-solid:hover {
+            background-color: white;
+            border-color: var(--champagne-gold);
+            color: var(--obsidian-charcoal);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-lift {
+            transition: transform 0.6s var(--luxury-ease), box-shadow 0.6s var(--luxury-ease);
+        }
+
+        .card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-lift:hover img {
+            transform: scale(1.05);
+        }
+
+        .parallax-bg {
+            transition: transform 0.1s linear;
+        }
+
+        .stagger-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--champagne-gold);
+            transition: width 0.3s var(--luxury-ease);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--warm-alabaster);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcdcdc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference invert">
+        <div class="text-xl font-bold tracking-widest serif">LIFE CORE</div>
+        <div class="hidden md:flex space-x-12 text-sm uppercase tracking-widest">
+            <a href="#" class="nav-link">The Philosophy</a>
+            <a href="#" class="nav-link">The Pillars</a>
+            <a href="#" class="nav-link">Memberships</a>
+        </div>
+        <button
+            class="text-sm border border-white/30 px-6 py-2 rounded-full uppercase tracking-tighter hover:bg-white hover:text-black transition-all">Menu</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden px-6">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 parallax-bg bg-cover bg-center scale-110"
+                style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80'); filter: grayscale(10%) brightness(85%);">
+            </div>
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl text-white">
+            <div class="stagger-reveal mb-6">
+                <span class="category-label text-[10px] uppercase">Vitality Defined</span>
+            </div>
+            <h1 class="stagger-reveal text-6xl md:text-8xl mb-8 leading-tight hero-text-shadow">The Core of Your
+                Potential.</h1>
+            <p
+                class="stagger-reveal text-lg md:text-xl font-light mb-12 max-w-xl mx-auto leading-relaxed hero-text-shadow opacity-95">
+                A sanctuary where high-performance strength meets the stillness of the mind. Experience the refined art
+                of living well.
+            </p>
+            <div class="stagger-reveal">
+                <button class="btn-gold-hero px-14 py-5 rounded-full text-xs uppercase tracking-[0.2em]">Begin the
+                    Journey</button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- The Philosophy -->
+    <section class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="stagger-reveal text-4xl md:text-5xl mb-12 italic">Precision in every breath. Power in every
+                thought.</h2>
+            <div class="stagger-reveal w-12 h-px bg-[#D4AF37] mx-auto mb-12"></div>
+            <p class="stagger-reveal text-xl font-light leading-relaxed opacity-70">
+                Life Core was founded on a singular premise: that true vitality is not merely the absence of fatigue,
+                but the presence of unshakeable strength and mental clarity. Our method bridges the gap between the
+                elite athlete's rigour and the seeker's serenity.
+            </p>
+        </div>
+    </section>
+
+    <!-- The Pillars -->
+    <section class="py-32 px-6 bg-white/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Strength -->
+                <div class="card-lift stagger-reveal group">
+                    <div class="overflow-hidden mb-8 aspect-[3/4] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80"
+                            alt="Strength" class="w-full h-full object-cover transition-transform duration-700">
+                    </div>
+                    <h3 class="text-2xl mb-4">Strength</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-60 mb-6">Scientific resistance training
+                        designed for aesthetic symmetry and functional longevity.</p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-widest font-bold border-b border-[#D4AF37] pb-1 hover:text-[#D4AF37] transition-colors">Explore
+                        Path</a>
+                </div>
+                <!-- Flexibility -->
+                <div class="card-lift stagger-reveal group">
+                    <div class="overflow-hidden mb-8 aspect-[3/4] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&q=80"
+                            alt="Flexibility" class="w-full h-full object-cover transition-transform duration-700">
+                    </div>
+                    <h3 class="text-2xl mb-4">Flexibility</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-60 mb-6">Fluid movements and restorative
+                        stretching to unlock the body's natural kinetic freedom.</p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-widest font-bold border-b border-[#D4AF37] pb-1 hover:text-[#D4AF37] transition-colors">Explore
+                        Path</a>
+                </div>
+                <!-- Mindset -->
+                <div class="card-lift stagger-reveal group">
+                    <div class="overflow-hidden mb-8 aspect-[3/4] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80"
+                            alt="Mindset" class="w-full h-full object-cover transition-transform duration-700">
+                    </div>
+                    <h3 class="text-2xl mb-4 text-[#8A9A5B]">Mindset Sanctuary</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-60 mb-6">Meditation suites and neuro-feedback
+                        training to cultivate a state of unshakable focus.</p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-widest font-bold border-b border-[#D4AF37] pb-1 hover:text-[#D4AF37] transition-colors">Explore
+                        Path</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Sanctuary Gallery (Redesigned Triptych) -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="stagger-reveal text-5xl mb-8">The Sanctuary</h2>
+                <p class="stagger-reveal text-lg font-light max-w-2xl opacity-70">Every Life Core location is an
+                    architectural testament to the beauty of focus. Natural light, curated acoustics, and minimalist
+                    design work in concert to elevate your pulse and calm your nerves.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="stagger-reveal card-lift rounded-sm overflow-hidden aspect-[4/5] shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80"
+                        alt="Sanctuary 1" class="w-full h-full object-cover transition-transform duration-700">
+                </div>
+                <div class="stagger-reveal card-lift rounded-sm overflow-hidden aspect-[4/6] shadow-lg md:mt-20">
+                    <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&q=80"
+                        alt="Sanctuary 2" class="w-full h-full object-cover transition-transform duration-700">
+                </div>
+                <div class="stagger-reveal card-lift rounded-sm overflow-hidden aspect-[4/5] shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&q=80"
+                        alt="Sanctuary 3" class="w-full h-full object-cover transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-32 px-6 bg-[#8A9A5B]/5 border-y border-[#8A9A5B]/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="stagger-reveal">
+                    <span class="text-[10px] uppercase tracking-[0.4em] text-[#8A9A5B] font-bold block mb-6">Total
+                        Transformation</span>
+                    <h2 class="text-4xl md:text-5xl leading-tight mb-8">Voices of the Core</h2>
+                    <div class="flex space-x-2">
+                        <button
+                            class="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-black hover:text-white transition-all">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button
+                            class="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-black hover:text-white transition-all">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="stagger-reveal italic text-2xl md:text-3xl font-light leading-relaxed mb-8">
+                        "The transition from high-intensity stress to a state of focused vitality has been the single
+                        best investment I've made in my career and health. Life Core isn't a gym; it's a recalibration."
+                    </div>
+                    <div class="stagger-reveal flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm tracking-widest uppercase">Julian V. Thorne</p>
+                            <p class="text-[10px] opacity-40 uppercase tracking-widest">Global Managing Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memberships -->
+    <section class="py-32 px-6 bg-[#1A1A1B] text-[#F9F8F6]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl mb-6">Membership Tiers</h2>
+                <p class="text-sm tracking-widest opacity-40 uppercase">Invest in your longevity</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-white/10">
+                <div class="p-12 border-b md:border-b-0 md:border-r border-white/10 hover:bg-white/5 transition-colors">
+                    <h3 class="text-xl mb-2">Essential Core</h3>
+                    <div class="text-3xl serif mb-8">$250<span class="text-sm opacity-50">/mo</span></div>
+                    <ul class="text-sm space-y-4 opacity-70 mb-12">
+                        <li>— Unlimited Gym Access</li>
+                        <li>— Strength Assessment</li>
+                        <li>— Locker Suite Access</li>
+                    </ul>
+                    <button class="btn-gold-solid w-full py-4 text-[10px] uppercase tracking-widest">Select
+                        Plan</button>
+                </div>
+                <div
+                    class="p-12 border-b md:border-b-0 md:border-r border-white/10 bg-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute top-0 right-0 bg-[#D4AF37] text-black text-[8px] font-bold px-3 py-1 uppercase tracking-tighter">
+                        Most Refined</div>
+                    <h3 class="text-xl mb-2">Executive Vitality</h3>
+                    <div class="text-3xl serif mb-8">$450<span class="text-sm opacity-50">/mo</span></div>
+                    <ul class="text-sm space-y-4 opacity-70 mb-12">
+                        <li>— All Essential Features</li>
+                        <li>— Bi-Weekly Personal Training</li>
+                        <li>— Recovery Lounge Access</li>
+                        <li>— Nutrition Concierge</li>
+                    </ul>
+                    <button class="btn-gold-solid w-full py-4 text-[10px] uppercase tracking-widest">Select
+                        Plan</button>
+                </div>
+                <div class="p-12 hover:bg-white/5 transition-colors">
+                    <h3 class="text-xl mb-2">Founders Elite</h3>
+                    <div class="text-3xl serif mb-8">$1,200<span class="text-sm opacity-50">/mo</span></div>
+                    <ul class="text-sm space-y-4 opacity-70 mb-12">
+                        <li>— 24/7 Private Studio Access</li>
+                        <li>— Daily Guided Meditation</li>
+                        <li>— Biological Age Tracking</li>
+                        <li>— Global Sanctuary Access</li>
+                    </ul>
+                    <button class="btn-gold-solid w-full py-4 text-[10px] uppercase tracking-widest">Inquire
+                        Directly</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-32 px-6 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-5xl mb-8 stagger-reveal">Ready to evolve?</h2>
+            <p class="text-lg font-light mb-12 opacity-60 stagger-reveal">Reserve your complimentary trial session and
+                experience the Life Core standard of vitality.</p>
+            <div class="stagger-reveal">
+                <button
+                    class="btn-gold-solid px-16 py-6 rounded-full text-xs uppercase tracking-widest font-bold">Request
+                    Private Tour</button>
+            </div>
+            <p class="mt-8 text-[10px] uppercase tracking-widest opacity-40 stagger-reveal">Strictly Limited Monthly
+                Intakes</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-8 border-t border-[#1A1A1B]/5">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center opacity-40 text-[10px] tracking-[0.3em] uppercase">
+            <div>© 2024 Life Core Collective</div>
+            <div class="my-8 md:my-0 flex space-x-12">
+                <a href="#">Instagram</a>
+                <a href="#">Journal</a>
+                <a href="#">Locations</a>
+            </div>
+            <div>Designed for Excellence</div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = () => {
+            gsap.to(document.body, { opacity: 1, duration: 1 });
+
+            const sections = document.querySelectorAll('section, header');
+
+            sections.forEach(section => {
+                const elements = section.querySelectorAll('.stagger-reveal');
+                if (elements.length > 0) {
+                    gsap.to(elements, {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        opacity: 1,
+                        y: 0,
+                        duration: 1.4,
+                        stagger: 0.1,
+                        ease: "power4.out"
+                    });
+                }
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                const moveX = (clientX - centerX) / 80;
+                const moveY = (clientY - centerY) / 80;
+                gsap.to('.parallax-bg', { x: moveX, y: moveY, duration: 2, ease: "power2.out" });
+            });
+
+            gsap.to('.parallax-bg', {
+                scrollTrigger: { trigger: "header", start: "top top", end: "bottom top", scrub: true },
+                yPercent: 20, ease: "none"
+            });
+        }
+    </script>
+</body>
+
+</html>
